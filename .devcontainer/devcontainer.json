@@ -1,0 +1,8 @@
+{
+  "name": "Container",
+  "forwardPorts": [6080, 8080],
+  "portsAttributes": {
+    "6080": { "label": "noVNC", "visibility": "public" },
+    "8080": { "label": "code-server", "visibility": "public" }
+  }
+}
