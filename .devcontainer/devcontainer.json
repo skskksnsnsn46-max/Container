@@ -1,8 +1,40 @@
 {
-  "name": "Container",
-  "forwardPorts": [6080, 8080],
+  "name": "Container + Windows 10 (Linux/QEMU)",
+  "forwardPorts": [
+    6080,
+    8006,
+    8080,
+    3389,
+    3390,
+    5900
+  ],
   "portsAttributes": {
-    "6080": { "label": "noVNC", "visibility": "public" },
-    "8080": { "label": "code-server", "visibility": "public" }
-  }
+    "6080": {
+      "label": "noVNC",
+      "visibility": "public"
+    },
+    "8080": {
+      "label": "code-server",
+      "visibility": "public"
+    },
+    "8006": {
+      "label": "Windows 10 (Dockur web)",
+      "onAutoForward": "openBrowser"
+    },
+    "3389": {
+      "label": "Windows RDP"
+    },
+    "3390": {
+      "label": "Windows RDP alt"
+    },
+    "5900": {
+      "label": "Windows VNC"
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest"
+    }
+  },
+  "postCreateCommand": "bash scripts/setup.sh"
 }
